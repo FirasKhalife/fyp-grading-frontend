@@ -91,5 +91,5 @@ resolved against the page's origin) and no `VITE_API_BASE_URL`. So the same imag
 The image serves the app with unprivileged nginx (`nginxinc/nginx-unprivileged`, uid 101) on port **8080**, with
 pre-compressed assets (`gzip_static`), year-long caching for the hashed `/assets/` and security headers. Its package
 manager is removed. CI scans it with Trivy before pushing (a HIGH or CRITICAL finding with a fix fails the build; the
-report goes to GitHub code scanning), attaches an SBOM and build provenance, and signs it with cosign. Dependabot
-proposes weekly updates for npm, the base images (pinned by digest) and the GitHub Actions (pinned by commit SHA).
+report goes to GitHub code scanning), attaches an SBOM and build provenance, and signs it with cosign. npm
+versions, the base images (by digest) and the GitHub Actions (by commit SHA) are pinned and updated by hand.
