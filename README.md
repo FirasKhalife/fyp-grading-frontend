@@ -67,6 +67,18 @@ The demo personas (Rania, coordinator; Jane, jury; Karim, advisor; two students 
 with every result out, and Ahmad, Team Beta, still waiting on results) share a public
 password, `assay-demo`. They exist only in the demo realm and hold no real data.
 
+## The public demo (Vercel)
+
+The public demo at https://assay.firaskhalife.dev is this repo's offline build, deployed on Vercel: a static site,
+with no backend. [`vercel.json`](vercel.json) builds it with no `VITE_*` variables, so MSW answers every API call
+in the browser from the visitor's own copy of the demo data (saved in `localStorage`, dropped at midnight Paris
+time, or sooner with "Reset my demo"). Personas sign in with one click; there is no Keycloak, so "Sign in with
+username" is hidden. Every push to `master` redeploys it.
+
+The full system (the gateway, the config and registry servers, four services, Keycloak, PostgreSQL, MongoDB, RabbitMQ, Redis) runs locally from
+[`fyp-grading-docker-compose`](https://github.com/FirasKhalife/fyp-grading-docker-compose) with `./run-demo.sh`,
+and this same frontend talks to it when built with the variables below.
+
 ## Docker image
 
 CI builds the image on every pull request and, from `master`, publishes it to
